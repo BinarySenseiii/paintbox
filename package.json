@@ -16,6 +16,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "culori": "^4.0.2",
     "lucide-react": "^1.88.0",
     "next": "^16.5.1",
@@ -41,5 +42,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "type": "module"
 }
