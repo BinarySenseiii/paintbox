@@ -1,0 +1,29 @@
+import type { GeneratePaletteOptions } from "../types";
+import { defaultColors, randomSource, validColors } from "./colorUtils";
+import { fitAnchor, hueOffsets } from "./harmony";
+import { mappedHex } from "./gamut";
+
+const lightness = [0.91, 0.77, 0.64, 0.50, 0.35];
+const chroma = [0.068, 0.13, 0.19, 0.15, 0.10];
+
+export function generatePalette({ mode, currentColors, seed }: GeneratePaletteOptions) {
+  const colors = validColors(currentColors) ? currentColors : defaultColors();
+  if (colors.every(color => color.locked)) return colors;
+  const random = randomSource(seed);
+  const offsets = hueOffsets(mode, random);
+  const anchor = fitAnchor(colors, offsets, random);
+  const used = new Set(colors.filter(color => color.locked).map(color => color.hex));
+  return colors.map((color, index) => {
+    if (color.locked) return color;
+    const l = lightness[index] + (random() - 0.5) * 0.075;
+    const c = chroma[index] * (0.78 + random() * 0.43);
+    const hue = anchor + offsets[index];
+    let hex = mappedHex(l, c, hue);
+    // Shift perceptual lightness if rounding collides with a locked or previous shade.
+    for (let step = 1; used.has(hex) || hex === color.hex; step++) {
+      hex = mappedHex(l + (l > 0.5 ? -1 : 1) * step * 0.006, c, hue);
+    }
+    used.add(hex);
+    return { ...color, hex };
+  });
+}
