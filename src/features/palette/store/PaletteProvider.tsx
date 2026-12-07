@@ -1,10 +1,22 @@
 "use client";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useStore } from "zustand";
-import { createPaletteStore, type InitialPalette, type PaletteState } from "./paletteStore";
+import {
+  createPaletteStore,
+  type InitialPalette,
+  type PaletteState,
+} from "./paletteStore";
 
-const Context = createContext<ReturnType<typeof createPaletteStore> | null>(null);
-export function PaletteProvider({initial, children}: {initial?: InitialPalette; children: ReactNode}) {
+const Context = createContext<ReturnType<typeof createPaletteStore> | null>(
+  null,
+);
+export function PaletteProvider({
+  initial,
+  children,
+}: {
+  initial?: InitialPalette;
+  children: ReactNode;
+}) {
   const [store] = useState(() => createPaletteStore(initial));
   return <Context.Provider value={store}>{children}</Context.Provider>;
 }
