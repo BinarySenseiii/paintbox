@@ -183,7 +183,11 @@ button:active:not(:disabled) {
 }
 .lock-button:hover,
 .hex-button:hover {
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lock-button:focus-visible {
+  outline-color: var(--ink);
 }
 .lock-button[aria-pressed="true"]:hover {
   background: var(--ink);
@@ -259,6 +263,9 @@ button:active:not(:disabled) {
 }
 .generate:hover:not(:disabled) {
   background: #34383d;
+}
+.generate:focus-visible {
+  outline-color: #191b1e;
 }
 .generate kbd {
   font:

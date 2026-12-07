@@ -220,3 +220,29 @@ for (const width of [390, 1440]) {
     },
   );
 }
+
+test("maintains hover contrast on a mid-grey and renders shared colors first", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const firstPalette = new MutationObserver(() => {
+      const color = document
+        .querySelector("[data-color-id]")
+        ?.getAttribute("data-hex");
+      if (color) {
+        document.documentElement.dataset.firstSwatch = color;
+        firstPalette.disconnect();
+      }
+    });
+    firstPalette.observe(document, { childList: true, subtree: true });
+  });
+  await page.goto(
+    "./?v=1&c=777777.D8A38C.B6363F.87294D.551B45&m=analogous&l=00000",
+  );
+  await page.getByRole("button", { name: "Lock #777777", exact: true }).hover();
+  expect(await page.locator("html").getAttribute("data-first-swatch")).toBe(
+    "#777777",
+  );
+  const results = await new AxeBuilder({ page }).include(".swatch").analyze();
+  expect(results.violations).toEqual([]);
+});
