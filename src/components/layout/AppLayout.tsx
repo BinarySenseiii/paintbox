@@ -2,6 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { decodePalette } from "@/features/palette/lib/urlState";
 import { useUrlSync } from "@/features/palette/hooks/useUrlSync";
+import { useKeyboardShortcuts } from "@/features/palette/hooks/useKeyboardShortcuts";
 import { PaletteProvider, usePalette } from "@/features/palette/store/PaletteProvider";
 import { PreviewPage } from "../preview/PreviewPage";
 import { PaletteGrid } from "../palette/PaletteGrid";
@@ -16,6 +17,7 @@ export function AppLayout() {
 }
 function Workspace() {
   useUrlSync();
+  useKeyboardShortcuts();
   const view = usePalette(s => s.view);
   return <div className="studio"><AppHeader/><main className="workspace">{view === "palette" ? <PaletteGrid/> : <PreviewPage/>}
     <div className="toolbar"><PaletteModes/><GenerateButton/></div></main><Toast/></div>;
