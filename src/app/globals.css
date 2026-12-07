@@ -57,5 +57,9 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .manual-dialog p { font-size:15px; margin:8px 0 16px; }
 .manual-dialog textarea { width:100%; padding:10px; background:white; border:1px solid #777; border-radius:8px; }
 .missing { padding:3rem; }
+.copy-menu { position:relative; }
+.export-options { position:absolute; z-index:4; right:0; top:calc(100% + 6px); min-width:200px; padding:5px; border:1px solid #c9cac5; border-radius:14px; background:#fff; box-shadow:0 8px 24px #00000012; }
+.export-options button { width:100%; justify-content:flex-start; min-height:44px; padding:0 12px; border-radius:8px; font-size:14px; font-weight:600; }
+.export-options button:hover { background:#f0f0ed; }
 @media(min-width:1024px) and (max-width:1200px) { .toolbar { gap:14px; } .mode { padding-inline:6px; } .swatch {padding-inline:12px;} }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; scroll-behavior:auto!important; } }
