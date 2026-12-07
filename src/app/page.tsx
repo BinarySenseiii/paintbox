@@ -1,1 +1,2 @@
-export default function Page() { return <main><h1>Paintbox</h1></main>; }
+import { AppLayout } from "@/components/layout/AppLayout";
+export default function Page() { return <AppLayout/>; }
