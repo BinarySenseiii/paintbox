@@ -7,6 +7,7 @@
 .sample-header nav,.sample-actions { display:flex; align-items:center; gap:16px; }
 .sample-header button,.sample-actions button { min-height:44px; font-size:14px; font-weight:650; }
 .theme-toggle { border:1px solid; border-radius:24px; padding:0 14px; }
+.theme-toggle[aria-pressed=true] { background:var(--on-1); color:var(--role-1); }
 .sample-hero { padding:5% 7%; display:grid; grid-template-columns:1fr .85fr; align-items:center; gap:8%; }
 .sample-byline { font-size:12px; text-transform:uppercase; font-weight:700; letter-spacing:.13em; margin-bottom:14px; }
 .sample-hero h2 { font:500 clamp(46px,7.6cqw,110px)/.92 Georgia,serif; letter-spacing:-.065em; }
@@ -15,6 +16,7 @@
 .sample-actions button { background:var(--role-3); color:var(--on-3); padding:0 18px; border-radius:24px; }
 .sample-actions button+button { background:var(--role-4); color:var(--on-4); }
 .preview button:hover { text-decoration:underline; text-underline-offset:4px; }
+.preview button { transition:transform 120ms; }
 .print-art { position:relative; overflow:hidden; isolation:isolate; background:var(--role-2); }
 .print-art i { position:absolute; display:block; }
 .hero-print { aspect-ratio:1.3; background:var(--role-2); border:10px solid var(--role-5); }

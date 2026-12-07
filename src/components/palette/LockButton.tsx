@@ -4,7 +4,7 @@ import { usePalette } from "@/features/palette/store/PaletteProvider";
 export function LockButton({color}: {color: PaletteColor}) {
   const toggle = usePalette(s => s.toggleLock);
   const Icon = color.locked ? Lock : LockOpen;
-  return <button type="button" className="lock-button" aria-label={`Lock ${color.hex}`} aria-pressed={color.locked} onClick={() => toggle(color.id)}>
+  return <button type="button" className="lock-button" aria-label={`${color.locked ? "Locked" : "Lock"} ${color.hex}`} aria-pressed={color.locked} onClick={() => toggle(color.id)}>
     <Icon size={18} aria-hidden="true"/>{color.locked ? "Locked" : "Lock"}
   </button>;
 }

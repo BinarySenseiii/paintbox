@@ -36,6 +36,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .lock-button[aria-pressed=true] { background:var(--ink); color:var(--swatch); border-color:var(--ink); }
 .lock-button:hover,.hex-button:hover { background:color-mix(in srgb, var(--ink) 12%,transparent); }
 .lock-button[aria-pressed=true]:hover { background:var(--ink); }
+.lock-button,.hex-button { transition:transform 120ms; }
 .hex-button { min-height:44px; padding:0 4px; border-radius:6px; gap:16px; font-size:clamp(19px,1.95vw,34px); line-height:1; font-weight:720; letter-spacing:-.6px; }
 .hex-button svg { flex:none; }
 .toolbar { display:grid; grid-template-columns:auto 1fr calc((100% - 48px)/5); align-items:center; gap:clamp(18px,4.7vw,80px); }
