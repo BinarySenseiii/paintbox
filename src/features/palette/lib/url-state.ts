@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import type { Palette } from "@/features/palette/types";
 import { paletteModes } from "@/features/palette/engine/harmony";
 import { initialPalette, slotIds } from "@/features/palette/engine/palette-slots";
@@ -10,9 +10,9 @@ export type EncodedPalette = Record<PaletteParam, string>;
 
 const schema = z.object({
   v: z.literal("1"),
-  c: z.string().regex(/^[a-f\d]{6}(\.[a-f\d]{6}){4}$/i),
+  c: z.string().check(z.regex(/^[a-f\d]{6}(\.[a-f\d]{6}){4}$/i)),
   m: z.enum(paletteModes),
-  l: z.string().regex(/^[01]{5}$/),
+  l: z.string().check(z.regex(/^[01]{5}$/)),
 });
 
 /**
