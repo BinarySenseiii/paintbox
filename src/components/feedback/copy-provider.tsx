@@ -47,6 +47,7 @@ export function CopyProvider({ children }: { children: ReactNode }) {
         <div className="dialog-heading">
           <h2 id="manual-title">Copy manually</h2>
           <button
+            type="button"
             className="icon-button"
             aria-label="Close copy dialog"
             onClick={() => dialog.current?.close()}

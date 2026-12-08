@@ -1,11 +1,18 @@
 import { Columns3, PanelTop } from "lucide-react";
-import { usePalette } from "@/features/palette/store/palette-provider";
 import { CopyMenu } from "@/components/feedback/copy-menu";
 import { HistoryControls } from "@/features/palette/components/history-controls";
+import { usePalette } from "@/features/palette/store/palette-provider";
+import type { AppView } from "@/features/palette/types";
+
+const views: { value: AppView; label: string; icon: typeof Columns3 }[] = [
+  { value: "palette", label: "Palette", icon: Columns3 },
+  { value: "preview", label: "Preview", icon: PanelTop },
+];
+
 export function AppHeader() {
   const colors = usePalette((s) => s.colors);
-  const view = usePalette((s) => s.view),
-    setView = usePalette((s) => s.setView);
+  const view = usePalette((s) => s.view);
+  const setView = usePalette((s) => s.setView);
   return (
     <header className="app-header">
       <div className="brand">
@@ -17,15 +24,16 @@ export function AppHeader() {
         </span>
       </div>
       <nav aria-label="Workspace" className="views">
-        {(["palette", "preview"] as const).map((value) => (
+        {views.map(({ value, label, icon: Icon }) => (
           <button
+            type="button"
             key={value}
-            className={"view " + (view === value ? "selected" : "")}
+            className={view === value ? "view selected" : "view"}
             aria-pressed={view === value}
             onClick={() => setView(value)}
           >
-            {value === "palette" ? <Columns3 /> : <PanelTop />}
-            {value === "palette" ? "Palette" : "Preview"}
+            <Icon />
+            {label}
           </button>
         ))}
       </nav>

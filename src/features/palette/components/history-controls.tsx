@@ -1,13 +1,15 @@
-import { Undo2, Redo2 } from "lucide-react";
+import { Redo2, Undo2 } from "lucide-react";
 import { usePalette } from "@/features/palette/store/palette-provider";
+
 export function HistoryControls() {
-  const undo = usePalette((s) => s.undo),
-    redo = usePalette((s) => s.redo);
-  const canUndo = usePalette((s) => !!s.past.length),
-    canRedo = usePalette((s) => !!s.future.length);
+  const undo = usePalette((s) => s.undo);
+  const redo = usePalette((s) => s.redo);
+  const canUndo = usePalette((s) => s.past.length > 0);
+  const canRedo = usePalette((s) => s.future.length > 0);
   return (
     <>
       <button
+        type="button"
         className="icon-button"
         disabled={!canUndo}
         onClick={undo}
@@ -17,6 +19,7 @@ export function HistoryControls() {
         <Undo2 />
       </button>
       <button
+        type="button"
         className="icon-button"
         disabled={!canRedo}
         onClick={redo}

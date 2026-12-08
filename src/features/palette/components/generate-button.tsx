@@ -6,6 +6,7 @@ export function GenerateButton() {
   return (
     <div className="generate-wrap">
       <button
+        type="button"
         className="generate"
         disabled={disabled}
         onClick={generate}

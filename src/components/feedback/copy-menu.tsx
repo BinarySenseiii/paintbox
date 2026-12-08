@@ -1,17 +1,44 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Braces, Copy, Hash, Link2 } from "lucide-react";
+import { Braces, Copy, Hash, Link2, type LucideIcon } from "lucide-react";
 import { usePaletteApi } from "@/features/palette/store/palette-provider";
 import { exportCss, exportHex } from "@/features/palette/lib/export-palette";
 import { paletteUrl } from "@/features/palette/lib/url-state";
 import { useCopy } from "@/components/feedback/copy-provider";
+import type { Palette } from "@/features/palette/types";
+
+const actions: {
+  name: string;
+  icon: LucideIcon;
+  value: (palette: Palette) => string;
+  message: string;
+}[] = [
+  {
+    name: "Copy HEX list",
+    icon: Hash,
+    value: (palette) => exportHex(palette.colors),
+    message: "HEX list copied",
+  },
+  {
+    name: "Copy CSS variables",
+    icon: Braces,
+    value: (palette) => exportCss(palette.colors),
+    message: "CSS variables copied",
+  },
+  {
+    name: "Copy share link",
+    icon: Link2,
+    value: (palette) => paletteUrl(window.location.href, palette),
+    message: "Share link copied",
+  },
+];
 
 export function CopyMenu() {
   const [open, setOpen] = useState(false);
-  const id = useId(),
-    group = useRef<HTMLDivElement>(null),
-    trigger = useRef<HTMLButtonElement>(null);
-  const store = usePaletteApi(),
-    copy = useCopy();
+  const id = useId();
+  const group = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const store = usePaletteApi();
+  const copy = useCopy();
   useEffect(() => {
     if (!open) return;
     function outside(event: PointerEvent) {
@@ -30,26 +57,6 @@ export function CopyMenu() {
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
-  const actions = [
-    {
-      name: "Copy HEX list",
-      icon: Hash,
-      value: () => exportHex(store.getState().colors),
-      message: "HEX list copied",
-    },
-    {
-      name: "Copy CSS variables",
-      icon: Braces,
-      value: () => exportCss(store.getState().colors),
-      message: "CSS variables copied",
-    },
-    {
-      name: "Copy share link",
-      icon: Link2,
-      value: () => paletteUrl(window.location.href, store.getState()),
-      message: "Share link copied",
-    },
-  ];
   return (
     <div
       className="copy-menu"
@@ -59,6 +66,7 @@ export function CopyMenu() {
       }}
     >
       <button
+        type="button"
         className="export-trigger"
         ref={trigger}
         aria-controls={id}
@@ -77,9 +85,10 @@ export function CopyMenu() {
       >
         {actions.map(({ name, icon: Icon, value, message }) => (
           <button
+            type="button"
             key={name}
             onClick={() => {
-              const text = value();
+              const text = value(store.getState());
               setOpen(false);
               trigger.current?.focus();
               void copy(text, message);

@@ -7,11 +7,11 @@ import { PreviewCards, PrintArt } from "@/features/preview/components/preview-ca
 import "./preview.css";
 
 export function PreviewPage() {
-  const colors = usePalette((s) => s.colors),
-    theme = usePalette((s) => s.previewTheme);
-  const scroll = useRef<HTMLElement>(null),
-    collection = useRef<HTMLElement>(null),
-    about = useRef<HTMLElement>(null);
+  const colors = usePalette((s) => s.colors);
+  const theme = usePalette((s) => s.previewTheme);
+  const scroll = useRef<HTMLElement>(null);
+  const collection = useRef<HTMLElement>(null);
+  const about = useRef<HTMLElement>(null);
   function jump(section: HTMLElement | null) {
     if (section && scroll.current) {
       scroll.current.scrollTop +=
@@ -42,10 +42,10 @@ export function PreviewPage() {
             colour, rhythm and form.
           </p>
           <div className="sample-actions">
-            <button onClick={() => jump(collection.current)}>
+            <button type="button" onClick={() => jump(collection.current)}>
               View collection <ArrowRight size={17} />
             </button>
-            <button onClick={() => jump(about.current)}>
+            <button type="button" onClick={() => jump(about.current)}>
               Our process <ArrowDownRight size={17} />
             </button>
           </div>
