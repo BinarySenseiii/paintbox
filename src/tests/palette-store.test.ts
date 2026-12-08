@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { createPaletteStore } from "@/features/palette/store/palette-store";
+import { initialPalette } from "@/features/palette/engine/palette-slots";
 it("undoes and redoes generations and locks, then discards an abandoned branch", () => {
   const state = createPaletteStore().getState;
   const start = state().colors;
@@ -38,4 +39,26 @@ it("ignores non-palette changes and no-op actions for history", () => {
   const before = state();
   state().generate();
   expect(state()).toBe(before);
+});
+it("restores a linked palette with a fresh history, and ignores an identical one", () => {
+  const state = createPaletteStore().getState;
+  state().generate();
+  const current = { colors: state().colors, mode: state().mode };
+  state().restore(current);
+  expect(state().past).toHaveLength(1);
+  state().restore(initialPalette());
+  expect(state().colors).toEqual(initialPalette().colors);
+  expect(state().past).toHaveLength(0);
+  state().restore({ colors: [], mode: "random" });
+  expect(state().colors).toEqual(initialPalette().colors);
+});
+it("applies a custom color in canonical form and rejects anything else", () => {
+  const state = createPaletteStore().getState;
+  state().setColor("color-2", "#abcdef");
+  expect(state().colors[1].hex).toBe("#ABCDEF");
+  expect(state().feedback.text).toBe("#ABCDEF applied");
+  state().setColor("color-2", "#ABCDEF");
+  state().setColor("color-2", "red");
+  state().setColor("missing", "#000000");
+  expect(state().past).toHaveLength(1);
 });

@@ -1,5 +1,6 @@
 import { Circle } from "lucide-react";
-import { modes, type PaletteMode } from "@/features/palette/types";
+import type { PaletteMode } from "@/features/palette/types";
+import { paletteModes } from "@/features/palette/engine/harmony";
 import { usePalette } from "@/features/palette/store/palette-provider";
 
 const descriptions: Record<PaletteMode, string> = {
@@ -73,7 +74,7 @@ export function PaletteModes() {
   return (
     <>
       <div role="group" aria-label="Color harmony" className="modes">
-        {modes.map((value) => (
+        {paletteModes.map((value) => (
           <button
             className="mode"
             key={value}

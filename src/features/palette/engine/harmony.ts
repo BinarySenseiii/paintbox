@@ -1,12 +1,22 @@
 import type { PaletteColor, PaletteMode } from "@/features/palette/types";
-import { toOklch } from "@/features/palette/engine/color-utils";
+import { toOklch } from "@/features/palette/engine/color";
 
-const families = {
+export const paletteModes = [
+  "random",
+  "monochrome",
+  "analogous",
+  "complementary",
+  "triadic",
+] as const;
+
+/** Hue offset of each slot from the shared anchor, per fixed harmony. */
+const families: Record<Exclude<PaletteMode, "random">, number[]> = {
   monochrome: [0, 0, 0, 0, 0],
   analogous: [-30, -15, 0, 15, 30],
   complementary: [0, 180, 0, 180, 0],
   triadic: [0, 120, 240, 0, 120],
 };
+
 export function hueOffsets(mode: PaletteMode, random: () => number) {
   return mode === "random"
     ? [0, 44, 138, 195, 286].map((h) => h + (random() - 0.5) * 50)

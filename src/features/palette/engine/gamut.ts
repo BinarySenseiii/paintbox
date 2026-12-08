@@ -1,5 +1,5 @@
 import { clampChroma, formatHex } from "culori";
-import { hexPattern } from "@/features/palette/engine/color-utils";
+import { isCanonicalHex } from "@/features/palette/engine/color";
 
 export function mappedHex(l: number, c: number, h: number): string {
   if (![l, c, h].every(Number.isFinite))
@@ -12,7 +12,7 @@ export function mappedHex(l: number, c: number, h: number): string {
   );
 
   const hex = formatHex(color)?.toUpperCase();
-  if (!hex || !hexPattern.test(hex))
+  if (!hex || !isCanonicalHex(hex))
     throw new RangeError("Could not convert this color.");
   return hex;
 }

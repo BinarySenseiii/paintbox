@@ -1,6 +1,10 @@
 import { expect, it } from "vitest";
-import { initialPalette } from "@/features/palette/store/palette-store";
-import { decodePalette, paletteUrl } from "@/features/palette/lib/url-state";
+import { initialPalette } from "@/features/palette/engine/palette-slots";
+import {
+  decodePalette,
+  encodePalette,
+  paletteUrl,
+} from "@/features/palette/lib/url-state";
 import { exportHex, exportCss } from "@/features/palette/lib/export-palette";
 it("round-trips locks and mode while preserving unrelated URL parameters", () => {
   const palette = initialPalette();
@@ -46,4 +50,26 @@ it("exports all five colors in the prescribed formats", () => {
       colors.map((c, i) => `  --color-${i + 1}: ${c.hex};`).join("\n") +
       "\n}",
   );
+});
+it("encodes the canonical link parameters that decode back to the palette", () => {
+  const palette = initialPalette();
+  palette.mode = "complementary";
+  palette.colors[0].locked = true;
+  const encoded = encodePalette(palette);
+  expect(encoded).toEqual({
+    v: "1",
+    c: "EEE8DF.D8A38C.B6363F.87294D.551B45",
+    m: "complementary",
+    l: "10000",
+  });
+  expect(decodePalette(new URLSearchParams(encoded))).toEqual({
+    palette,
+    invalid: false,
+  });
+});
+it("treats a link without palette parameters as the initial palette, not an error", () => {
+  expect(decodePalette(new URLSearchParams("lang=en"))).toEqual({
+    palette: initialPalette(),
+    invalid: false,
+  });
 });

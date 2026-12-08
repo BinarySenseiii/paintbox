@@ -1,5 +1,6 @@
 import type { GeneratePaletteOptions } from "@/features/palette/types";
-import { defaultColors, randomSource, validColors } from "@/features/palette/engine/color-utils";
+import { defaultColors, validColors } from "@/features/palette/engine/palette-slots";
+import { randomSource } from "@/features/palette/engine/random";
 import { fitAnchor, hueOffsets } from "@/features/palette/engine/harmony";
 import { mappedHex } from "@/features/palette/engine/gamut";
 

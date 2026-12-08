@@ -1,6 +1,6 @@
 import type { PaletteColor, PreviewTheme } from "@/features/palette/types";
 import { foreground } from "@/features/palette/engine/contrast";
-import { toOklch } from "@/features/palette/engine/color-utils";
+import { toOklch } from "@/features/palette/engine/color";
 import { mappedHex } from "@/features/palette/engine/gamut";
 export function previewTokens(colors: PaletteColor[], theme: PreviewTheme) {
   const tokens: Record<string, string> = {};

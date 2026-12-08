@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { modes } from "@/features/palette/types";
+import { paletteModes } from "@/features/palette/engine/harmony";
+import { isCanonicalHex, toOklch } from "@/features/palette/engine/color";
 import {
   defaultColors,
-  toOklch,
-  hexPattern,
-} from "@/features/palette/engine/color-utils";
+  samePalette,
+} from "@/features/palette/engine/palette-slots";
 import { mappedHex } from "@/features/palette/engine/gamut";
 import { generatePalette } from "@/features/palette/engine/generate-palette";
 
 const wrap = (angle: number) => ((angle + 540) % 360) - 180;
-describe.each(modes)("%s generation", (mode) => {
+describe.each(paletteModes)("%s generation", (mode) => {
   it("is deterministic and produces five unique canonical swatches", () => {
     const generate = (seed: number) =>
       generatePalette({ mode, seed, currentColors: defaultColors() });
@@ -19,7 +19,7 @@ describe.each(modes)("%s generation", (mode) => {
       const colors = generate(seed);
       expect(colors).toHaveLength(5);
       expect(new Set(colors.map((color) => color.hex)).size).toBe(5);
-      expect(colors.every((color) => hexPattern.test(color.hex))).toBe(true);
+      expect(colors.every((color) => isCanonicalHex(color.hex))).toBe(true);
       const hues = colors.map((color) => toOklch(color.hex).h ?? 0);
       const offsets = {
         random: [],
@@ -64,6 +64,14 @@ it("recovers incomplete input and maps extreme chroma into sRGB", () => {
   expect(generatePalette({ mode: "random", currentColors: [] })).toHaveLength(
     5,
   );
-  expect(mappedHex(0.65, 2, 130)).toMatch(hexPattern);
+  expect(isCanonicalHex(mappedHex(0.65, 2, 130))).toBe(true);
   expect(() => mappedHex(NaN, 1, 2)).toThrow();
+});
+it("compares palettes by mode, colors and locks only", () => {
+  const a = { colors: defaultColors(), mode: "analogous" as const };
+  expect(samePalette(a, { ...a, colors: defaultColors() })).toBe(true);
+  expect(samePalette(a, { ...a, mode: "triadic" })).toBe(false);
+  const locked = defaultColors();
+  locked[4].locked = true;
+  expect(samePalette(a, { ...a, colors: locked })).toBe(false);
 });

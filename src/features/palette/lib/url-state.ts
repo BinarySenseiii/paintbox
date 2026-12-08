@@ -1,42 +1,70 @@
 import { z } from "zod";
-import { modes } from "@/features/palette/types";
-import { slotIds } from "@/features/palette/engine/color-utils";
-import { initialPalette, type InitialPalette } from "@/features/palette/store/palette-store";
+import type { Palette } from "@/features/palette/types";
+import { paletteModes } from "@/features/palette/engine/harmony";
+import { initialPalette, slotIds } from "@/features/palette/engine/palette-slots";
 
-const fields = ["v", "c", "m", "l"] as const;
+/** Query parameters a palette link owns. Any other parameter is left untouched. */
+export const paletteParams = ["v", "c", "m", "l"] as const;
+export type PaletteParam = (typeof paletteParams)[number];
+export type EncodedPalette = Record<PaletteParam, string>;
+
 const schema = z.object({
   v: z.literal("1"),
   c: z.string().regex(/^[a-f\d]{6}(\.[a-f\d]{6}){4}$/i),
-  m: z.enum(modes),
+  m: z.enum(paletteModes),
   l: z.string().regex(/^[01]{5}$/),
 });
-export function decodePalette(params: URLSearchParams) {
+
+/**
+ * Reads a palette from link parameters. Missing, malformed or duplicated
+ * parameters fall back to the initial palette; `invalid` is true only when the
+ * link tried to carry a palette and failed.
+ */
+export function decodePalette(params: URLSearchParams): {
+  palette: Palette;
+  invalid: boolean;
+} {
   const values = Object.fromEntries(
-    fields.map((key) => [key, params.get(key)]),
+    paletteParams.map((key) => [key, params.get(key)]),
   );
   const parsed = schema.safeParse(values);
-  if (!parsed.success || fields.some((key) => params.getAll(key).length > 1)) {
+  if (
+    !parsed.success ||
+    paletteParams.some((key) => params.getAll(key).length > 1)
+  ) {
     return {
       palette: initialPalette(),
-      invalid: fields.some((key) => params.has(key)),
+      invalid: paletteParams.some((key) => params.has(key)),
     };
   }
   const { c, m, l } = parsed.data;
-  const palette: InitialPalette = {
-    mode: m,
-    colors: c.split(".").map((hex, i) => ({
-      id: slotIds[i],
-      hex: "#" + hex.toUpperCase(),
-      locked: l[i] === "1",
-    })),
+  return {
+    palette: {
+      mode: m,
+      colors: c.split(".").map((hex, i) => ({
+        id: slotIds[i],
+        hex: "#" + hex.toUpperCase(),
+        locked: l[i] === "1",
+      })),
+    },
+    invalid: false,
   };
-  return { palette, invalid: false };
 }
-export function paletteUrl(location: string, { colors, mode }: InitialPalette) {
+
+/** The canonical link parameters for a palette (`decodePalette` inverts this). */
+export function encodePalette({ colors, mode }: Palette): EncodedPalette {
+  return {
+    v: "1",
+    c: colors.map((color) => color.hex.slice(1)).join("."),
+    m: mode,
+    l: colors.map((color) => (color.locked ? "1" : "0")).join(""),
+  };
+}
+
+/** `location` with its palette parameters replaced by the palette's canonical encoding. */
+export function paletteUrl(location: string, palette: Palette): string {
   const url = new URL(location);
-  url.searchParams.set("v", "1");
-  url.searchParams.set("c", colors.map((c) => c.hex.slice(1)).join("."));
-  url.searchParams.set("m", mode);
-  url.searchParams.set("l", colors.map((c) => (c.locked ? "1" : "0")).join(""));
+  for (const [key, value] of Object.entries(encodePalette(palette)))
+    url.searchParams.set(key, value);
   return url.toString();
 }
