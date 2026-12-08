@@ -78,3 +78,26 @@ it("copies an individual HEX and restores focus when the export menu closes", as
   expect(trigger).toHaveAttribute("aria-expanded", "false");
   vi.unstubAllGlobals();
 });
+it("edits a swatch with a typed HEX, applies on Enter and cancels on Escape", async () => {
+  const user = setup();
+  await user.click(screen.getByRole("button", { name: "Edit #D8A38C" }));
+  const field = screen.getByRole("textbox", { name: "Custom HEX color" });
+  await user.clear(field);
+  await user.type(field, "#12");
+  expect(screen.getByRole("button", { name: "Apply color" })).toBeDisabled();
+  await user.type(field, "ab56{Enter}");
+  expect(
+    screen.getByRole("button", { name: "Copy #12AB56" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("group", { name: /^Edit / }),
+  ).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Edit #12AB56" }));
+  expect(screen.getByRole("textbox", { name: "Custom HEX color" })).toHaveFocus();
+  await user.keyboard("{Escape}");
+  expect(
+    screen.queryByRole("group", { name: /^Edit / }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Edit #12AB56" })).toHaveFocus();
+  expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+});
