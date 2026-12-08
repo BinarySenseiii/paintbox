@@ -26,6 +26,7 @@ export interface PaletteState extends InitialPalette {
   notify: (text: string) => void;
   generate: () => void;
   toggleLock: (id: string) => void;
+  setColor: (id: string, hex: string) => void;
   setMode: (mode: PaletteMode) => void;
   undo: () => void;
   redo: () => void;
@@ -92,6 +93,17 @@ export function createPaletteStore(initial = initialPalette()) {
             s,
             target.hex + (target.locked ? " unlocked" : " locked"),
           ),
+        };
+      }),
+    setColor: (id, hex) =>
+      set((s) => {
+        const target = s.colors.find((color) => color.id === id);
+        if (!target || !/^#[\dA-F]{6}$/.test(hex) || target.hex === hex) return s;
+        return {
+          colors: s.colors.map((color) => color.id === id ? { ...color, hex } : color),
+          past: remember(s.past, s.colors),
+          future: [],
+          feedback: feedback(s, `${hex} applied`),
         };
       }),
     undo: () =>

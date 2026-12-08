@@ -1,46 +1,71 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { createParser, useQueryStates } from "nuqs";
 import { usePaletteApi } from "../store/PaletteProvider";
 import { decodePalette, paletteUrl } from "../lib/urlState";
 
+const queryParsers = {
+  v: createParser({ parse: (value) => value, serialize: (value) => value }),
+  c: createParser({ parse: (value) => value, serialize: (value) => value }),
+  m: createParser({ parse: (value) => value, serialize: (value) => value }),
+  l: createParser({ parse: (value) => value, serialize: (value) => value }),
+};
+
 export function useUrlSync() {
   const store = usePaletteApi();
+  const [query, setQuery] = useQueryStates(queryParsers, {
+    history: "replace",
+    shallow: true,
+    clearOnDefault: false,
+    throttleMs: 0,
+  });
+  const queryString = useMemo(() => {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== null) params.set(key, value);
+    }
+    return params.toString();
+  }, [query]);
   useEffect(() => {
-    function sync() {
-      const url = paletteUrl(window.location.href, store.getState());
-      if (url === window.location.href) return;
-      try {
-        window.history.replaceState(window.history.state, "", url);
-      } catch {
-        store
-          .getState()
-          .notify(
-            "Address bar unavailable. Use Copy share link to share this palette.",
-          );
-      }
+    const { palette, invalid } = decodePalette(
+      new URLSearchParams(queryString),
+    );
+    const expected = paletteUrl(window.location.href, palette);
+    const incoming = new URL(window.location.href);
+    const normalized = new URL(expected);
+    for (const key of ["v", "c", "m", "l"]) {
+      if (incoming.searchParams.get(key) !== normalized.searchParams.get(key))
+        return;
     }
-    function restore() {
-      const { palette, invalid } = decodePalette(
-        new URLSearchParams(window.location.search),
-      );
+    const state = store.getState();
+    if (
+      state.colors.some(
+        (color, i) =>
+          color.hex !== palette.colors[i].hex ||
+          color.locked !== palette.colors[i].locked,
+      ) ||
+      state.mode !== palette.mode
+    ) {
       store.getState().restore(palette);
-      if (invalid)
-        store
-          .getState()
-          .notify("Invalid palette link. Showing the original palette.");
     }
-    if (decodePalette(new URLSearchParams(window.location.search)).invalid) {
-      store
-        .getState()
-        .notify("Invalid palette link. Showing the original palette.");
-    }
-    sync();
-    const unsubscribe = store.subscribe((state, prev) => {
-      if (state.colors !== prev.colors || state.mode !== prev.mode) sync();
-    });
-    window.addEventListener("popstate", restore);
-    return () => {
-      unsubscribe();
-      window.removeEventListener("popstate", restore);
+    if (invalid)
+      state.notify("Invalid palette link. Showing the original palette.");
+  }, [queryString, store]);
+  useEffect(() => {
+    const sync = () => {
+      const state = store.getState();
+      const url = new URL(paletteUrl(window.location.href, state));
+      void setQuery({
+        v: url.searchParams.get("v"),
+        c: url.searchParams.get("c"),
+        m: url.searchParams.get("m"),
+        l: url.searchParams.get("l"),
+      }).catch(() =>
+        store.getState().notify("Could not update the share link."),
+      );
     };
-  }, [store]);
+    return store.subscribe((state, previous) => {
+      if (state.colors !== previous.colors || state.mode !== previous.mode)
+        sync();
+    });
+  }, [setQuery, store]);
 }

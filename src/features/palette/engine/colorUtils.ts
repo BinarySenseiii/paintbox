@@ -15,6 +15,7 @@ export const slotIds = [
   "color-4",
   "color-5",
 ] as const;
+
 export const referenceHex = [
   "#EEE8DF",
   "#D8A38C",
@@ -22,6 +23,7 @@ export const referenceHex = [
   "#87294D",
   "#551B45",
 ] as const;
+
 export function defaultColors(): PaletteColor[] {
   return slotIds.map((id, index) => ({
     id,
@@ -29,6 +31,7 @@ export function defaultColors(): PaletteColor[] {
     locked: false,
   }));
 }
+
 export function validColors(colors: PaletteColor[]): boolean {
   return (
     Array.isArray(colors) &&
@@ -41,6 +44,7 @@ export function validColors(colors: PaletteColor[]): boolean {
     )
   );
 }
+
 export function randomSource(seed?: number) {
   if (seed === undefined) return Math.random;
   let state = seed >>> 0;

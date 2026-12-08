@@ -107,6 +107,18 @@
     font-size: 14px;
     gap: 6px;
   }
+  .edit-color-button {
+    width: 38px;
+    height: 38px;
+    opacity: 1;
+  }
+  .color-editor {
+    gap: 5px;
+    padding: 7px;
+  }
+  .color-editor .color-hex-input {
+    width: 83px;
+  }
   .lock-button::before {
     display: none;
   }

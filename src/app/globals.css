@@ -196,6 +196,66 @@ button:active:not(:disabled) {
 .hex-button {
   transition: transform 120ms;
 }
+.swatch-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.edit-color-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  background: color-mix(in srgb, var(--swatch) 86%, var(--ink));
+}
+.swatch:hover .edit-color-button,
+.swatch:focus-within .edit-color-button {
+  opacity: 1;
+}
+.edit-color-button:hover {
+  transform: scale(1.06);
+}
+.color-editor {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #f7f7f5;
+  color: #191b1e;
+  border: 1px solid #191b1e30;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px #0002;
+}
+.color-editor input[type="color"] {
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  border: 1px solid #191b1e40;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.color-editor .color-hex-input {
+  width: 100px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #191b1e50;
+  border-radius: 7px;
+  font: 600 14px "DM Sans", sans-serif;
+}
+.color-editor button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #191b1e40;
+  border-radius: 8px;
+}
+.color-editor button:disabled {
+  cursor: not-allowed;
+}
 .hex-button {
   min-height: 44px;
   padding: 0 4px;
