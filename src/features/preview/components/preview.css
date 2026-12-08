@@ -53,7 +53,7 @@
   border-radius: 24px;
   padding: 0 14px;
 }
-.theme-toggle[aria-pressed="true"] {
+.theme-toggle[aria-pressed='true'] {
   background: var(--on-1);
   color: var(--role-1);
 }

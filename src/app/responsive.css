@@ -176,7 +176,7 @@
   .swatch {
     border: 1px solid CanvasText;
   }
-  button[aria-pressed="true"] {
+  button[aria-pressed='true'] {
     border: 2px solid Highlight;
   }
   .swatch,

@@ -1,5 +1,5 @@
-import { Circle } from "lucide-react";
-import type { PaletteMode } from "@/features/palette/types";
+import { Circle } from 'lucide-react'
+import type { PaletteMode } from '@/features/palette/types'
 
 /** Dot positions (left %, top %) on the harmony wheel for each mode. */
 const marks: Record<PaletteMode, [number, number][]> = {
@@ -38,22 +38,19 @@ const marks: Record<PaletteMode, [number, number][]> = {
     [85, 62],
     [77, 77],
   ],
-};
-const inks = ["#548755", "#2297AB", "#5358A3", "#BF8953", "#B25078"];
-const monochromeInks = ["#A6BED8", "#7698C5", "#627CAC", "#496699", "#263E72"];
+}
+const inks = ['#548755', '#2297AB', '#5358A3', '#BF8953', '#B25078']
+const monochromeInks = ['#A6BED8', '#7698C5', '#627CAC', '#496699', '#263E72']
 
 /** Decorative wheel showing where a harmony places its five hues. */
 export function HarmonyIcon({ mode }: { mode: PaletteMode }) {
-  const dots = mode === "monochrome" ? monochromeInks : inks;
+  const dots = mode === 'monochrome' ? monochromeInks : inks
   return (
-    <span className={"harmony-icon " + mode} aria-hidden="true">
+    <span className={'harmony-icon ' + mode} aria-hidden="true">
       <Circle size={34} strokeWidth={1.2} />
       {marks[mode].map(([left, top], i) => (
-        <i
-          key={i}
-          style={{ left: left + "%", top: top + "%", background: dots[i] }}
-        />
+        <i key={i} style={{ left: left + '%', top: top + '%', background: dots[i] }} />
       ))}
     </span>
-  );
+  )
 }

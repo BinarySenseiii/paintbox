@@ -1,4 +1,4 @@
-import { ThemeToggle } from "@/features/preview/components/theme-toggle";
+import { ThemeToggle } from '@/features/preview/components/theme-toggle'
 export function PreviewHeader({ onCollection }: { onCollection: () => void }) {
   return (
     <header className="sample-header">
@@ -12,5 +12,5 @@ export function PreviewHeader({ onCollection }: { onCollection: () => void }) {
         <ThemeToggle />
       </nav>
     </header>
-  );
+  )
 }

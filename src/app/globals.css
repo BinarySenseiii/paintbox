@@ -85,7 +85,7 @@
   textarea {
     resize: vertical;
   }
-  [hidden]:where(:not([hidden="until-found"])) {
+  [hidden]:where(:not([hidden='until-found'])) {
     display: none !important;
   }
 }
@@ -102,12 +102,11 @@
   border-width: 0;
 }
 @font-face {
-  font-family: "DM Sans";
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 100 1000;
   font-display: swap;
-  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2")
-    format("woff2");
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
 }
 :root {
   /* Studio chrome tokens. The preview has its own palette-derived tokens. */
@@ -119,7 +118,7 @@
   --tone-selected: #eeeeeb;
   --tone-selected-line: #545a5e;
   --tone-muted: #51555b;
-  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-sans: 'DM Sans', Arial, sans-serif;
   --type-xs: 12px;
   --type-sm: 13px;
   --type-base: 14px;
@@ -201,8 +200,7 @@ button:active:not(:disabled) {
   overflow: hidden;
   white-space: nowrap;
   text-indent: 110%;
-  background: url("/images/paintbox-wordmark.png") left center / contain
-    no-repeat;
+  background: url('/images/paintbox-wordmark.png') left center / contain no-repeat;
 }
 .dots {
   gap: 3px;
@@ -231,7 +229,7 @@ button:active:not(:disabled) {
   border: 2px solid transparent;
 }
 .view.selected,
-.mode[aria-pressed="true"] {
+.mode[aria-pressed='true'] {
   border-color: var(--tone-selected-line);
   background: var(--tone-selected);
 }
@@ -297,12 +295,12 @@ button:active:not(:disabled) {
   font-weight: 700;
 }
 .lock-button::before {
-  content: "";
+  content: '';
   position: absolute;
   height: 44px;
   width: 120px;
 }
-.lock-button[aria-pressed="true"] {
+.lock-button[aria-pressed='true'] {
   background: var(--ink);
   color: var(--swatch);
   border-color: var(--ink);
@@ -315,7 +313,7 @@ button:active:not(:disabled) {
 .lock-button:focus-visible {
   outline-color: var(--ink);
 }
-.lock-button[aria-pressed="true"]:hover {
+.lock-button[aria-pressed='true']:hover {
   background: var(--ink);
 }
 .lock-button,

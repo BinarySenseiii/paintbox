@@ -1,26 +1,21 @@
-import { useRef, type CSSProperties } from "react";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { usePalette } from "@/features/palette/store/palette-provider";
-import { previewTokens } from "@/features/preview/lib/preview-tokens";
-import { PreviewHeader } from "@/features/preview/components/preview-header";
-import {
-  PreviewCards,
-  PrintArt,
-} from "@/features/preview/components/preview-cards";
-import "./preview.css";
+import { useRef, type CSSProperties } from 'react'
+import { ArrowDownRight, ArrowRight } from 'lucide-react'
+import { usePalette } from '@/features/palette/store/palette-provider'
+import { previewTokens } from '@/features/preview/lib/preview-tokens'
+import { PreviewHeader } from '@/features/preview/components/preview-header'
+import { PreviewCards, PrintArt } from '@/features/preview/components/preview-cards'
+import './preview.css'
 
 export function PreviewPage() {
-  const colors = usePalette((s) => s.colors);
-  const theme = usePalette((s) => s.previewTheme);
-  const scroll = useRef<HTMLElement>(null);
-  const collection = useRef<HTMLElement>(null);
-  const about = useRef<HTMLElement>(null);
+  const colors = usePalette(s => s.colors)
+  const theme = usePalette(s => s.previewTheme)
+  const scroll = useRef<HTMLElement>(null)
+  const collection = useRef<HTMLElement>(null)
+  const about = useRef<HTMLElement>(null)
   function jump(section: HTMLElement | null) {
     if (section && scroll.current) {
-      scroll.current.scrollTop +=
-        section.getBoundingClientRect().top -
-        scroll.current.getBoundingClientRect().top;
-      section.focus({ preventScroll: true });
+      scroll.current.scrollTop += section.getBoundingClientRect().top - scroll.current.getBoundingClientRect().top
+      section.focus({ preventScroll: true })
     }
   }
   return (
@@ -41,8 +36,7 @@ export function PreviewPage() {
             <em>shape.</em>
           </h2>
           <p className="hero-description">
-            A collection of graphic prints exploring the meeting point of
-            colour, rhythm and form.
+            A collection of graphic prints exploring the meeting point of colour, rhythm and form.
           </p>
           <div className="sample-actions">
             <button type="button" onClick={() => jump(collection.current)}>
@@ -62,9 +56,8 @@ export function PreviewPage() {
       <section className="sample-feature" ref={about} tabIndex={-1}>
         <h2>Our process</h2>
         <p>
-          Each composition begins with cut paper. We move the shapes by hand,
-          testing the space between them before translating the final
-          arrangement into print.
+          Each composition begins with cut paper. We move the shapes by hand, testing the space between them before
+          translating the final arrangement into print.
         </p>
       </section>
       <footer className="sample-footer">
@@ -72,5 +65,5 @@ export function PreviewPage() {
         <span>Independent art prints</span>
       </footer>
     </section>
-  );
+  )
 }

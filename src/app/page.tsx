@@ -1,5 +1,5 @@
-import { Suspense } from "react";
-import { AppLayout } from "@/components/layout/app-layout";
+import { Suspense } from 'react'
+import { AppLayout } from '@/components/layout/app-layout'
 export default function Page() {
   return (
     <Suspense
@@ -13,5 +13,5 @@ export default function Page() {
     >
       <AppLayout />
     </Suspense>
-  );
+  )
 }

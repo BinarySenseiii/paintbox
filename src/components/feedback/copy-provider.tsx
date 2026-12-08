@@ -1,49 +1,34 @@
-"use client";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import { X } from "lucide-react";
-import { copyText } from "@/lib/clipboard";
-import { usePalette } from "@/features/palette/store/palette-provider";
+'use client'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { X } from 'lucide-react'
+import { copyText } from '@/lib/clipboard'
+import { usePalette } from '@/features/palette/store/palette-provider'
 
-const Context = createContext<
-  ((value: string, message: string) => Promise<boolean>) | null
->(null);
+const Context = createContext<((value: string, message: string) => Promise<boolean>) | null>(null)
 export function CopyProvider({ children }: { children: ReactNode }) {
-  const notify = usePalette((s) => s.notify);
-  const [manual, setManual] = useState("");
-  const dialog = useRef<HTMLDialogElement>(null);
-  const field = useRef<HTMLTextAreaElement>(null);
+  const notify = usePalette(s => s.notify)
+  const [manual, setManual] = useState('')
+  const dialog = useRef<HTMLDialogElement>(null)
+  const field = useRef<HTMLTextAreaElement>(null)
   const copy = useCallback(
     async (value: string, message: string) => {
-      const copied = await copyText(value);
-      if (copied) notify(message);
-      else setManual(value);
-      return copied;
+      const copied = await copyText(value)
+      if (copied) notify(message)
+      else setManual(value)
+      return copied
     },
     [notify],
-  );
+  )
   useEffect(() => {
-    if (!manual) return;
-    dialog.current?.showModal();
-    field.current?.focus();
-    field.current?.select();
-  }, [manual]);
+    if (!manual) return
+    dialog.current?.showModal()
+    field.current?.focus()
+    field.current?.select()
+  }, [manual])
   return (
     <Context.Provider value={copy}>
       {children}
-      <dialog
-        ref={dialog}
-        className="manual-dialog"
-        aria-labelledby="manual-title"
-        onClose={() => setManual("")}
-      >
+      <dialog ref={dialog} className="manual-dialog" aria-labelledby="manual-title" onClose={() => setManual('')}>
         <div className="dialog-heading">
           <h2 id="manual-title">Copy manually</h2>
           <button
@@ -56,19 +41,13 @@ export function CopyProvider({ children }: { children: ReactNode }) {
           </button>
         </div>
         <p>Clipboard access is unavailable. Copy the selected text below.</p>
-        <textarea
-          ref={field}
-          readOnly
-          value={manual}
-          aria-label="Export text"
-          rows={6}
-        />
+        <textarea ref={field} readOnly value={manual} aria-label="Export text" rows={6} />
       </dialog>
     </Context.Provider>
-  );
+  )
 }
 export function useCopy() {
-  const copy = useContext(Context);
-  if (!copy) throw new Error("Paintbox requires a copy provider.");
-  return copy;
+  const copy = useContext(Context)
+  if (!copy) throw new Error('Paintbox requires a copy provider.')
+  return copy
 }

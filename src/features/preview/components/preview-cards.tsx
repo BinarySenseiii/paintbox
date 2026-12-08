@@ -1,25 +1,25 @@
 const pieces = [
-  { name: "Arc Study", medium: "Curves and rhythm", design: "arc" },
-  { name: "Soft Geometry", medium: "Shape and balance", design: "steps" },
+  { name: 'Arc Study', medium: 'Curves and rhythm', design: 'arc' },
+  { name: 'Soft Geometry', medium: 'Shape and balance', design: 'steps' },
   {
-    name: "Counterform",
-    medium: "Positive and negative space",
-    design: "orbit",
+    name: 'Counterform',
+    medium: 'Positive and negative space',
+    design: 'orbit',
   },
-];
+]
 export function PrintArt({ design }: { design: string }) {
   return (
-    <div className={"print-art " + design} aria-hidden="true">
+    <div className={'print-art ' + design} aria-hidden="true">
       <i />
       <i />
       <i />
     </div>
-  );
+  )
 }
 export function PreviewCards() {
   return (
     <div className="sample-cards">
-      {pieces.map((piece) => (
+      {pieces.map(piece => (
         <article key={piece.name}>
           <PrintArt design={piece.design} />
           <div>
@@ -29,5 +29,5 @@ export function PreviewCards() {
         </article>
       ))}
     </div>
-  );
+  )
 }
