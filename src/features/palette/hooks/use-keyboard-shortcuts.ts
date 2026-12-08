@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { usePaletteApi } from "../store/PaletteProvider";
+import { usePaletteApi } from "@/features/palette/store/palette-provider";
 
 const textOwner =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]';

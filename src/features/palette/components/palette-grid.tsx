@@ -1,5 +1,5 @@
-import { usePalette } from "@/features/palette/store/PaletteProvider";
-import { ColorSwatch } from "./ColorSwatch";
+import { usePalette } from "@/features/palette/store/palette-provider";
+import { ColorSwatch } from "@/features/palette/components/color-swatch";
 export function PaletteGrid() {
   const colors = usePalette((s) => s.colors);
   return (

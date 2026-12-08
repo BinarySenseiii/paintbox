@@ -1,4 +1,4 @@
-import type { PaletteColor } from "../types";
+import type { PaletteColor } from "@/features/palette/types";
 export function exportHex(colors: PaletteColor[]) {
   return colors.map((color) => color.hex).join("\n");
 }

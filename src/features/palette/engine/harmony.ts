@@ -1,5 +1,5 @@
-import type { PaletteColor, PaletteMode } from "../types";
-import { toOklch } from "./colorUtils";
+import type { PaletteColor, PaletteMode } from "@/features/palette/types";
+import { toOklch } from "@/features/palette/engine/color-utils";
 
 const families = {
   monochrome: [0, 0, 0, 0, 0],

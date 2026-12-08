@@ -1,5 +1,5 @@
 import { wcagContrast } from "culori";
-import { hexPattern } from "./colorUtils";
+import { hexPattern } from "@/features/palette/engine/color-utils";
 export function contrast(a: string, b: string) {
   if (![a, b].every((hex) => hexPattern.test(hex.toUpperCase())))
     throw new RangeError("Expected six-digit HEX colors.");

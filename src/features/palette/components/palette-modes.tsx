@@ -1,6 +1,6 @@
 import { Circle } from "lucide-react";
 import { modes, type PaletteMode } from "@/features/palette/types";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { usePalette } from "@/features/palette/store/palette-provider";
 
 const descriptions: Record<PaletteMode, string> = {
   random: "An unexpected mix of colours",

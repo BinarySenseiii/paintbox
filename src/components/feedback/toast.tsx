@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { usePalette } from "@/features/palette/store/palette-provider";
 export function Toast() {
   const feedback = usePalette((s) => s.feedback);
   const [dismissed, setDismissed] = useState(0);

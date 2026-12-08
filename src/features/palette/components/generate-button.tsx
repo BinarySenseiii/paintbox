@@ -1,5 +1,5 @@
 import { RefreshCw } from "lucide-react";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { usePalette } from "@/features/palette/store/palette-provider";
 export function GenerateButton() {
   const generate = usePalette((s) => s.generate);
   const disabled = usePalette((s) => s.colors.every((color) => color.locked));

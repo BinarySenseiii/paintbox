@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { modes } from "../types";
-import { slotIds } from "../engine/colorUtils";
-import { initialPalette, type InitialPalette } from "../store/paletteStore";
+import { modes } from "@/features/palette/types";
+import { slotIds } from "@/features/palette/engine/color-utils";
+import { initialPalette, type InitialPalette } from "@/features/palette/store/palette-store";
 
 const fields = ["v", "c", "m", "l"] as const;
 const schema = z.object({

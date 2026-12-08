@@ -23,14 +23,19 @@ Open http://localhost:3000. To serve the production build, run `npm run build` f
 
 ## Architecture
 
+Files and folders use kebab-case (`color-swatch.tsx`, `use-url-sync.ts`). React components and hooks keep PascalCase and `useX` identifiers. Imports use the `@/` alias, and each feature owns its components, hooks, store and engine.
+
 | Location | Responsibility |
 | --- | --- |
 | `src/app` | App Router shell, metadata, global and responsive styles |
 | `src/features/palette/engine` | Seeded OKLCH generation, harmony constraints, Culori gamut mapping and WCAG contrast |
 | `src/features/palette/store` | Instance-scoped Zustand store, immutable snapshots and selectors |
-| `src/features/palette/lib` | Zod URL validation, export formats, clipboard transport and preview tokens |
+| `src/features/palette/lib` | Zod URL validation and export formats |
 | `src/features/palette/hooks` | Browser history synchronization and shortcut ownership |
-| `src/components` | Layout, palette controls, preview and shared feedback |
+| `src/features/palette/components` | Swatches, locks, color editor, harmony modes, generate and history controls |
+| `src/features/preview` | Sample website preview and its light/dark role tokens |
+| `src/components` | App layout and header, copy menu, clipboard fallback dialog and toast |
+| `src/lib` | Browser utilities shared across features (clipboard) |
 | `src/tests`, `e2e` | Vitest, React Testing Library, Playwright and axe checks |
 
 Locked hues vote for a shared anchor after subtracting their mode-specific offsets. The engine weights those votes by chroma, ignores near-grey hues, and preserves locked objects exactly. Gamut mapping reduces chroma in OKLCH before conversion to six-digit sRGB HEX.

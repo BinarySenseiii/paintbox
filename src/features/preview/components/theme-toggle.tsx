@@ -1,5 +1,5 @@
 import { Sun, Moon } from "lucide-react";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { usePalette } from "@/features/palette/store/palette-provider";
 export function ThemeToggle() {
   const dark = usePalette((s) => s.previewTheme === "dark"),
     toggle = usePalette((s) => s.togglePreviewTheme);

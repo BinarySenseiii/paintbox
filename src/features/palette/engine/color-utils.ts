@@ -1,5 +1,5 @@
 import { converter } from "culori";
-import type { PaletteColor } from "../types";
+import type { PaletteColor } from "@/features/palette/types";
 
 export const hexPattern = /^#[\dA-F]{6}$/;
 const convert = converter("oklch");

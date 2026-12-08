@@ -5,7 +5,7 @@ import {
   createPaletteStore,
   type InitialPalette,
   type PaletteState,
-} from "./paletteStore";
+} from "@/features/palette/store/palette-store";
 
 const Context = createContext<ReturnType<typeof createPaletteStore> | null>(
   null,

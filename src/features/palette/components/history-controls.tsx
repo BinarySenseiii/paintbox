@@ -1,5 +1,5 @@
 import { Undo2, Redo2 } from "lucide-react";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { usePalette } from "@/features/palette/store/palette-provider";
 export function HistoryControls() {
   const undo = usePalette((s) => s.undo),
     redo = usePalette((s) => s.redo);

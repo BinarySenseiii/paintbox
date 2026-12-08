@@ -1,13 +1,13 @@
 import { createStore } from "zustand/vanilla";
-import { defaultColors, validColors } from "../engine/colorUtils";
-import { generatePalette } from "../engine/generatePalette";
+import { defaultColors, validColors } from "@/features/palette/engine/color-utils";
+import { generatePalette } from "@/features/palette/engine/generate-palette";
 import type {
   AppView,
   PaletteColor,
   PaletteMode,
   PaletteSnapshot,
   PreviewTheme,
-} from "../types";
+} from "@/features/palette/types";
 
 export interface InitialPalette {
   colors: PaletteColor[];

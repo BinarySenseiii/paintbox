@@ -1,9 +1,9 @@
 import { useRef, type CSSProperties } from "react";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
-import { previewTokens } from "@/features/palette/lib/previewTokens";
-import { PreviewHeader } from "./PreviewHeader";
-import { PreviewCards, PrintArt } from "./PreviewCards";
+import { usePalette } from "@/features/palette/store/palette-provider";
+import { previewTokens } from "@/features/preview/lib/preview-tokens";
+import { PreviewHeader } from "@/features/preview/components/preview-header";
+import { PreviewCards, PrintArt } from "@/features/preview/components/preview-cards";
 import "./preview.css";
 
 export function PreviewPage() {

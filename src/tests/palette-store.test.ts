@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { createPaletteStore } from "@/features/palette/store/paletteStore";
+import { createPaletteStore } from "@/features/palette/store/palette-store";
 it("undoes and redoes generations and locks, then discards an abandoned branch", () => {
   const state = createPaletteStore().getState;
   const start = state().colors;

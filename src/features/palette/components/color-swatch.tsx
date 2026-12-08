@@ -5,9 +5,9 @@ import { HexColorPicker } from "react-colorful";
 import { useState } from "react";
 import { foreground } from "@/features/palette/engine/contrast";
 import type { PaletteColor } from "@/features/palette/types";
-import { useCopy } from "../shared/CopyProvider";
-import { LockButton } from "./LockButton";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { useCopy } from "@/components/feedback/copy-provider";
+import { LockButton } from "@/features/palette/components/lock-button";
+import { usePalette } from "@/features/palette/store/palette-provider";
 export function ColorSwatch({ color }: { color: PaletteColor }) {
   const copy = useCopy();
   const setColor = usePalette((s) => s.setColor);

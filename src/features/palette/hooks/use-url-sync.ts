@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { createParser, useQueryStates } from "nuqs";
-import { usePaletteApi } from "../store/PaletteProvider";
-import { decodePalette, paletteUrl } from "../lib/urlState";
+import { usePaletteApi } from "@/features/palette/store/palette-provider";
+import { decodePalette, paletteUrl } from "@/features/palette/lib/url-state";
 
 const queryParsers = {
   v: createParser({ parse: (value) => value, serialize: (value) => value }),

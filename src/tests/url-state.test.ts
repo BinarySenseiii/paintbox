@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
-import { initialPalette } from "@/features/palette/store/paletteStore";
-import { decodePalette, paletteUrl } from "@/features/palette/lib/urlState";
-import { exportHex, exportCss } from "@/features/palette/lib/exportPalette";
+import { initialPalette } from "@/features/palette/store/palette-store";
+import { decodePalette, paletteUrl } from "@/features/palette/lib/url-state";
+import { exportHex, exportCss } from "@/features/palette/lib/export-palette";
 it("round-trips locks and mode while preserving unrelated URL parameters", () => {
   const palette = initialPalette();
   palette.mode = "triadic";

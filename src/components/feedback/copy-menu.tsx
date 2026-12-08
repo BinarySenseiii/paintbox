@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Braces, Copy, Hash, Link2 } from "lucide-react";
-import { usePaletteApi } from "@/features/palette/store/PaletteProvider";
-import { exportCss, exportHex } from "@/features/palette/lib/exportPalette";
-import { paletteUrl } from "@/features/palette/lib/urlState";
-import { useCopy } from "./CopyProvider";
+import { usePaletteApi } from "@/features/palette/store/palette-provider";
+import { exportCss, exportHex } from "@/features/palette/lib/export-palette";
+import { paletteUrl } from "@/features/palette/lib/url-state";
+import { useCopy } from "@/components/feedback/copy-provider";
 
 export function CopyMenu() {
   const [open, setOpen] = useState(false);

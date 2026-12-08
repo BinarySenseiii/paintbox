@@ -1,19 +1,19 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { decodePalette } from "@/features/palette/lib/urlState";
-import { useUrlSync } from "@/features/palette/hooks/useUrlSync";
-import { useKeyboardShortcuts } from "@/features/palette/hooks/useKeyboardShortcuts";
+import { decodePalette } from "@/features/palette/lib/url-state";
+import { useUrlSync } from "@/features/palette/hooks/use-url-sync";
+import { useKeyboardShortcuts } from "@/features/palette/hooks/use-keyboard-shortcuts";
 import {
   PaletteProvider,
   usePalette,
-} from "@/features/palette/store/PaletteProvider";
-import { PreviewPage } from "../preview/PreviewPage";
-import { PaletteGrid } from "../palette/PaletteGrid";
-import { GenerateButton } from "../palette/GenerateButton";
-import { PaletteModes } from "../palette/PaletteModes";
-import { CopyProvider } from "../shared/CopyProvider";
-import { Toast } from "../shared/Toast";
-import { AppHeader } from "./AppHeader";
+} from "@/features/palette/store/palette-provider";
+import { PreviewPage } from "@/features/preview/components/preview-page";
+import { PaletteGrid } from "@/features/palette/components/palette-grid";
+import { GenerateButton } from "@/features/palette/components/generate-button";
+import { PaletteModes } from "@/features/palette/components/palette-modes";
+import { CopyProvider } from "@/components/feedback/copy-provider";
+import { Toast } from "@/components/feedback/toast";
+import { AppHeader } from "@/components/layout/app-header";
 export function AppLayout() {
   const params = useSearchParams();
   return (

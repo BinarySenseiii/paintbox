@@ -6,13 +6,13 @@ import { afterEach, expect, it, vi } from "vitest";
 import {
   PaletteProvider,
   usePalette,
-} from "@/features/palette/store/PaletteProvider";
-import { CopyProvider } from "@/components/shared/CopyProvider";
-import { AppHeader } from "@/components/layout/AppHeader";
-import { PaletteGrid } from "@/components/palette/PaletteGrid";
-import { GenerateButton } from "@/components/palette/GenerateButton";
-import { PaletteModes } from "@/components/palette/PaletteModes";
-import { PreviewPage } from "@/components/preview/PreviewPage";
+} from "@/features/palette/store/palette-provider";
+import { CopyProvider } from "@/components/feedback/copy-provider";
+import { AppHeader } from "@/components/layout/app-header";
+import { PaletteGrid } from "@/features/palette/components/palette-grid";
+import { GenerateButton } from "@/features/palette/components/generate-button";
+import { PaletteModes } from "@/features/palette/components/palette-modes";
+import { PreviewPage } from "@/features/preview/components/preview-page";
 
 function Panels() {
   return usePalette((s) => s.view) === "palette" ? (

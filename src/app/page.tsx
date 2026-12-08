@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AppLayout } from "@/components/layout/AppLayout";
+import { AppLayout } from "@/components/layout/app-layout";
 export default function Page() {
   return (
     <Suspense

@@ -1,7 +1,7 @@
-import type { GeneratePaletteOptions } from "../types";
-import { defaultColors, randomSource, validColors } from "./colorUtils";
-import { fitAnchor, hueOffsets } from "./harmony";
-import { mappedHex } from "./gamut";
+import type { GeneratePaletteOptions } from "@/features/palette/types";
+import { defaultColors, randomSource, validColors } from "@/features/palette/engine/color-utils";
+import { fitAnchor, hueOffsets } from "@/features/palette/engine/harmony";
+import { mappedHex } from "@/features/palette/engine/gamut";
 
 const lightness = [0.91, 0.77, 0.64, 0.5, 0.35];
 const chroma = [0.068, 0.13, 0.19, 0.15, 0.1];

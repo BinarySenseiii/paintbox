@@ -4,9 +4,9 @@ import {
   defaultColors,
   toOklch,
   hexPattern,
-} from "@/features/palette/engine/colorUtils";
+} from "@/features/palette/engine/color-utils";
 import { mappedHex } from "@/features/palette/engine/gamut";
-import { generatePalette } from "@/features/palette/engine/generatePalette";
+import { generatePalette } from "@/features/palette/engine/generate-palette";
 
 const wrap = (angle: number) => ((angle + 540) % 360) - 180;
 describe.each(modes)("%s generation", (mode) => {

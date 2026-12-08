@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { X } from "lucide-react";
-import { copyText } from "@/features/palette/lib/clipboard";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
+import { copyText } from "@/lib/clipboard";
+import { usePalette } from "@/features/palette/store/palette-provider";
 
 const Context = createContext<
   ((value: string, message: string) => Promise<boolean>) | null

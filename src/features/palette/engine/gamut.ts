@@ -1,5 +1,5 @@
 import { clampChroma, formatHex } from "culori";
-import { hexPattern } from "./colorUtils";
+import { hexPattern } from "@/features/palette/engine/color-utils";
 
 export function mappedHex(l: number, c: number, h: number): string {
   if (![l, c, h].every(Number.isFinite))

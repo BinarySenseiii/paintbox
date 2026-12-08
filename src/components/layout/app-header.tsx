@@ -1,7 +1,7 @@
 import { Columns3, PanelTop } from "lucide-react";
-import { usePalette } from "@/features/palette/store/PaletteProvider";
-import { CopyMenu } from "../shared/CopyMenu";
-import { HistoryControls } from "../palette/HistoryControls";
+import { usePalette } from "@/features/palette/store/palette-provider";
+import { CopyMenu } from "@/components/feedback/copy-menu";
+import { HistoryControls } from "@/features/palette/components/history-controls";
 export function AppHeader() {
   const colors = usePalette((s) => s.colors);
   const view = usePalette((s) => s.view),
