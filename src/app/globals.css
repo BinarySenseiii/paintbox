@@ -8,10 +8,32 @@
     format("woff2");
 }
 :root {
+  /* Studio chrome tokens. The preview has its own palette-derived tokens. */
+  --tone-ink: #191b1e;
+  --tone-ink-hover: #34383d;
+  --tone-surface: #f7f7f5;
+  --tone-raised: #fff;
+  --tone-hover: #e8e9e5;
+  --tone-selected: #eeeeeb;
+  --tone-selected-line: #545a5e;
+  --tone-muted: #51555b;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --type-xs: 12px;
+  --type-sm: 13px;
+  --type-base: 14px;
+  --type-md: 15px;
+  --type-lg: 17px;
+  --type-xl: 22px;
+  --round-sm: 8px;
+  --round-md: 12px;
+  --round-lg: 18px;
+  --round-pill: 999px;
+  --motion-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   color-scheme: light;
-  background: #f7f7f5;
-  color: #191b1e;
-  font-family: "DM Sans", Arial, sans-serif;
+  background: var(--tone-surface);
+  color: var(--tone-ink);
+  font-family: var(--font-sans);
 }
 * {
   box-sizing: border-box;
@@ -97,8 +119,8 @@ button:active:not(:disabled) {
 .export-trigger,
 .icon-button {
   font-weight: 700;
-  font-size: 14px;
-  border-radius: 999px;
+  font-size: var(--type-base);
+  border-radius: var(--round-pill);
   min-height: 44px;
 }
 .view {
@@ -108,8 +130,8 @@ button:active:not(:disabled) {
 }
 .view.selected,
 .mode[aria-pressed="true"] {
-  border-color: #545a5e;
-  background: #eeeeeb;
+  border-color: var(--tone-selected-line);
+  background: var(--tone-selected);
 }
 .icon-button {
   width: 44px;
@@ -129,7 +151,7 @@ button:active:not(:disabled) {
 .export-trigger:hover,
 .icon-button:hover:not(:disabled),
 .mode:hover {
-  background: #e8e9e5;
+  background: var(--tone-hover);
 }
 .workspace {
   display: flex;
@@ -155,11 +177,11 @@ button:active:not(:disabled) {
   padding: 16px 16px 12px;
   color: var(--ink);
   background: var(--swatch);
-  border-radius: 12px;
+  border-radius: var(--round-md);
   box-shadow: inset 0 0 0 2px #16191c22;
   transition:
     box-shadow 140ms,
-    background-color 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 380ms var(--motion-out);
 }
 .swatch:hover {
   box-shadow: inset 0 0 0 2px #16191c36;
@@ -168,8 +190,8 @@ button:active:not(:disabled) {
   height: 40px;
   min-width: 122px;
   border: 2px solid currentColor;
-  border-radius: 999px;
-  font-size: 17px;
+  border-radius: var(--round-pill);
+  font-size: var(--type-lg);
   font-weight: 700;
 }
 .lock-button::before {
@@ -223,37 +245,39 @@ button:active:not(:disabled) {
   z-index: 3;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 8px;
-  padding: 10px;
-  background: #f7f7f5;
-  color: #191b1e;
+  width: 232px;
+  padding: 12px;
+  background: var(--tone-surface);
+  color: var(--tone-ink);
   border: 1px solid #191b1e30;
-  border-radius: 12px;
+  border-radius: var(--round-md);
   box-shadow: 0 6px 22px #0002;
 }
-.color-editor input[type="color"] {
-  width: 42px;
-  height: 42px;
-  padding: 2px;
-  border: 1px solid #191b1e40;
-  border-radius: 8px;
-  cursor: pointer;
+.color-editor .react-colorful {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 180px;
 }
 .color-editor .color-hex-input {
-  width: 100px;
+  min-width: 0;
   height: 40px;
-  padding: 0 8px;
+  padding: 0 10px;
   border: 1px solid #191b1e50;
-  border-radius: 7px;
-  font: 600 14px "DM Sans", sans-serif;
+  border-radius: var(--round-sm);
+  font: 600 var(--type-base) var(--font-sans);
+  letter-spacing: 0.02em;
 }
 .color-editor button {
   width: 40px;
   height: 40px;
   border: 1px solid #191b1e40;
-  border-radius: 8px;
+  border-radius: var(--round-sm);
+}
+.color-editor button:hover:not(:disabled) {
+  background: var(--tone-hover);
 }
 .color-editor button:disabled {
   cursor: not-allowed;
@@ -289,7 +313,7 @@ button:active:not(:disabled) {
   border-radius: 17px;
   padding: 4px 10px;
   border: 2px solid transparent;
-  font-size: 13px;
+  font-size: var(--type-sm);
   font-weight: 700;
 }
 .harmony-icon {
@@ -308,39 +332,37 @@ button:active:not(:disabled) {
   transform: translate(-50%, -50%);
 }
 .mode-description {
-  font-size: 15px;
-  color: #51555b;
+  font-size: var(--type-md);
+  color: var(--tone-muted);
 }
 .generate-wrap {
   position: relative;
 }
 .generate {
   width: 100%;
-  border-radius: 999px;
-  background: #191b1e;
-  color: white;
+  border-radius: var(--round-pill);
+  background: var(--tone-ink);
+  color: var(--tone-raised);
   min-height: 48px;
-  font-size: 15px;
+  font-size: var(--type-md);
   font-weight: 700;
 }
 .generate:hover:not(:disabled) {
-  background: #34383d;
+  background: var(--tone-ink-hover);
 }
 .generate:focus-visible {
-  outline-color: #191b1e;
+  outline-color: var(--tone-ink);
 }
 .generate kbd {
-  font:
-    600 12px/1 "DM Sans",
-    sans-serif;
+  font: 600 var(--type-xs) / 1 var(--font-sans);
   padding: 2px 9px;
   border: 2px solid #babdc2;
-  border-radius: 8px;
+  border-radius: var(--round-sm);
 }
 .generate-wrap small {
   display: block;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--type-xs);
 }
 .toast {
   position: fixed;
@@ -349,11 +371,11 @@ button:active:not(:disabled) {
   left: 50%;
   transform: translateX(-50%);
   padding: 9px 18px;
-  background: #191b1e;
-  color: #fff;
-  font-size: 14px;
+  background: var(--tone-ink);
+  color: var(--tone-raised);
+  font-size: var(--type-base);
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: var(--round-pill);
   pointer-events: none;
   box-shadow: 0 2px 10px #0002;
 }
@@ -363,9 +385,9 @@ button:active:not(:disabled) {
   padding: 24px;
   width: min(420px, 90vw);
   border: 1px solid #bfc1ba;
-  border-radius: 18px;
-  color: #191b1e;
-  background: #f7f7f5;
+  border-radius: var(--round-lg);
+  color: var(--tone-ink);
+  background: var(--tone-surface);
 }
 .manual-dialog::backdrop {
   background: #191b1e55;
@@ -375,18 +397,18 @@ button:active:not(:disabled) {
 }
 .dialog-heading h2 {
   font-weight: 700;
-  font-size: 22px;
+  font-size: var(--type-xl);
 }
 .manual-dialog p {
-  font-size: 15px;
+  font-size: var(--type-md);
   margin: 8px 0 16px;
 }
 .manual-dialog textarea {
   width: 100%;
   padding: 10px;
-  background: white;
+  background: var(--tone-raised);
   border: 1px solid #777;
-  border-radius: 8px;
+  border-radius: var(--round-sm);
 }
 .missing {
   padding: 3rem;
@@ -403,7 +425,7 @@ button:active:not(:disabled) {
   padding: 5px;
   border: 1px solid #c9cac5;
   border-radius: 14px;
-  background: #fff;
+  background: var(--tone-raised);
   box-shadow: 0 8px 24px #00000012;
 }
 .export-options button {
@@ -411,8 +433,8 @@ button:active:not(:disabled) {
   justify-content: flex-start;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: var(--round-sm);
+  font-size: var(--type-base);
   font-weight: 600;
 }
 .export-options button:hover {
