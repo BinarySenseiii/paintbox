@@ -1,0 +1,17 @@
+# Generated and vendored content
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.lighthouse/
+.vercel/
+next-env.d.ts
+package-lock.json
+skills-lock.json
+.claude/skills/
+design/
+public/
+
+# Rewritten by Next.js in its own style
+tsconfig.json
