@@ -1,7 +1,10 @@
 import * as z from "zod/mini";
 import type { Palette } from "@/features/palette/types";
 import { paletteModes } from "@/features/palette/engine/harmony";
-import { initialPalette, slotIds } from "@/features/palette/engine/palette-slots";
+import {
+  initialPalette,
+  slotIds,
+} from "@/features/palette/engine/palette-slots";
 
 /** Query parameters a palette link owns. Any other parameter is left untouched. */
 export const paletteParams = ["v", "c", "m", "l"] as const;

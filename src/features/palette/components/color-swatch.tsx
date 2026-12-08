@@ -55,9 +55,7 @@ export const ColorSwatch = memo(function ColorSwatch({
         {color.hex}
         <Copy size={16} aria-hidden="true" />
       </button>
-      {editing ? (
-        <ColorEditor color={color} onClose={closeEditor} />
-      ) : null}
+      {editing ? <ColorEditor color={color} onClose={closeEditor} /> : null}
     </li>
   );
 });

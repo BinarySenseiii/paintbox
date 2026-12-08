@@ -5,7 +5,12 @@ export function ThemeToggle() {
   const toggle = usePalette((s) => s.togglePreviewTheme);
   const Icon = dark ? Sun : Moon;
   return (
-    <button type="button" className="theme-toggle" aria-pressed={dark} onClick={toggle}>
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-pressed={dark}
+      onClick={toggle}
+    >
       <Icon size={16} />
       Dark preview
     </button>

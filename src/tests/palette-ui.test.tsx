@@ -93,7 +93,9 @@ it("edits a swatch with a typed HEX, applies on Enter and cancels on Escape", as
     screen.queryByRole("group", { name: /^Edit / }),
   ).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Edit #12AB56" }));
-  expect(screen.getByRole("textbox", { name: "Custom HEX color" })).toHaveFocus();
+  expect(
+    screen.getByRole("textbox", { name: "Custom HEX color" }),
+  ).toHaveFocus();
   await user.keyboard("{Escape}");
   expect(
     screen.queryByRole("group", { name: /^Edit / }),

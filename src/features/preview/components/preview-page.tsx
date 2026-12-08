@@ -3,7 +3,10 @@ import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { usePalette } from "@/features/palette/store/palette-provider";
 import { previewTokens } from "@/features/preview/lib/preview-tokens";
 import { PreviewHeader } from "@/features/preview/components/preview-header";
-import { PreviewCards, PrintArt } from "@/features/preview/components/preview-cards";
+import {
+  PreviewCards,
+  PrintArt,
+} from "@/features/preview/components/preview-cards";
 import "./preview.css";
 
 export function PreviewPage() {
